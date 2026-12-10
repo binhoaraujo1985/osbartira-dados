@@ -1,0 +1,50 @@
+/* Extras visuais: barra inferior no celular, escudos, pódio, corrida, selos, arquibancada. */
+.barra-inf{display:none}
+@media (max-width:640px){
+  .barra-inf{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--campo-forte);justify-content:space-around;border-top:1px solid rgba(255,255,255,.14);padding:2px max(4px,env(safe-area-inset-right,0px)) calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+  .barra-inf a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 5px;color:var(--sobre-campo);opacity:.68;text-decoration:none;font-family:var(--display);font-weight:600;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+  .barra-inf a[aria-current="page"]{opacity:1;color:var(--dourado)}
+  .barra-inf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  footer .miolo{padding-bottom:92px}
+}
+img.esc-t{width:30px;height:30px;object-fit:contain;float:left;margin:1px 10px 0 0}
+.podio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;max-width:640px}
+.podio>div{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.podio img{width:52px;height:52px;object-fit:contain}
+.podio .p1 img{width:68px;height:68px}
+.podio b{font-weight:600;overflow-wrap:anywhere;line-height:1.2}
+.podio .pts{font-family:var(--display);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.podio .base{width:100%;background:var(--campo);color:var(--sobre-campo);font-family:var(--display);font-weight:800;font-size:1.6rem;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;height:54px}
+.podio .p1 .base{height:86px;background:var(--ouro);color:var(--papel)}
+.podio .p3 .base{height:38px}
+.relogio{font-family:var(--display);font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.corrida{position:relative;height:408px;background:var(--papel);border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.corrida .cr{position:absolute;left:8px;right:8px;top:6px;height:28px;display:flex;align-items:center;gap:8px;transition:transform .55s ease,opacity .4s}
+.corrida .cr span{flex:0 0 38%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;font-weight:600;text-align:right}
+.corrida .cr i{display:block;height:20px;background:var(--barra);border-radius:0 4px 4px 0;transition:width .55s ease;min-width:2px}
+.corrida .cr em{font-style:normal;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--tinta-suave);white-space:nowrap}
+.corrida .cr.eu i{background:var(--ouro)}
+input[type=range]{flex:1 1 160px;min-width:0;accent-color:var(--barra)}
+input.num{font:inherit;color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;width:7em}
+.selos{display:flex;flex-wrap:wrap;gap:6px}
+.selos .pilula{color:var(--ouro)}
+.selos .pilula.zo{color:var(--tinta-suave)}
+.mural{display:flex;flex-direction:column;gap:0;max-width:720px}
+.mural .post{padding:12px 0;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:6px}
+.mural .post p{max-width:none;overflow-wrap:anywhere;white-space:pre-wrap}
+.mural .quem{font-size:.85rem;color:var(--tinta-suave)}
+.mural .quem b{color:var(--tinta);font-weight:600}
+.reacoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.reacoes button{font:inherit;background:var(--papel);border:1px solid var(--linha);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--tinta)}
+.reacoes button.on{border-color:var(--ouro);background:var(--ouro-fundo)}
+textarea.txt{font:inherit;color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:10px;width:100%;min-height:76px;resize:vertical}
+.voto{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.voto button.op{font:inherit;text-align:left;background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:9px 12px;cursor:pointer;color:var(--tinta);position:relative;overflow:hidden}
+.voto button.op.on{border-color:var(--ouro)}
+.voto button.op i{position:absolute;left:0;top:0;bottom:0;background:var(--ouro-fundo);z-index:0}
+.voto button.op span{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}
+@media (prefers-reduced-motion:reduce){.corrida .cr,.corrida .cr i{transition:none}}
+
+/* Abas do topo cabem inteiras em telas largas (sem cortar "Minha área"). */
+@media (min-width:1040px){nav.abas .miolo{gap:0;justify-content:space-between}nav.abas a{padding-inline:5px;font-size:.94rem;letter-spacing:.02em}}
+@media (min-width:700px) and (max-width:1039px){nav.abas .miolo{flex-wrap:wrap;justify-content:center;gap:0 4px}nav.abas a{padding-block:8px}}

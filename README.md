@@ -1,7 +1,8 @@
 # osbartira-dados
 
-Arquivos estáticos do site da Liga Osbartira (Cartola FC) que são buscados na montagem do site:
+Arquivos do site da liga Osbartira (osbartira.com.br).
 
-- `copas2026.js`: extensão que mostra as copas de 2026 na aba Competições e o regulamento na aba Documentos.
-- `dados/copas2026.json`: chaves, grupos e placares das copas de 2026.
-- `docs/regulamento-2026.pdf`: regulamento geral de 2026.
+- `site/`: o site inteiro, pronto para publicar (página, scripts, dados da temporada 2026, escudos dos times, copas e regulamento). A publicação na Vercel baixa esta pasta de um commit fixo.
+- `copas2026.js`, `dados/`, `docs/`: cópias usadas pela publicação anterior; mantidas para não quebrar versões antigas.
+
+Os dados de 2026 vieram do Cartola FC e ficam guardados aqui porque o jogo foi encerrado.

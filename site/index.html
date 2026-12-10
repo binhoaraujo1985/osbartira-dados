@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Liga Osbartira de Cartola FC: classificação, rodadas, competições e pré-inscrição para 2027. Desde 2011.">
+<meta property="og:title" content="Liga Osbartira · Cartola FC">
+<meta property="og:description" content="16 anos de tradição. Classificação, copas, prêmios e pré-inscrição 2027.">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<meta property="og:image" content="img/icone.png">
+<meta name="theme-color" content="#7d0a0e">
+<style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Liga Osbartira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Cores do escudo oficial: vinho, dourado e preto da cartola. Layout: placar de estádio. Faixa de topo com o nome da liga, abas fixas, e cada aba é uma súmula: números grandes condensados, tabelas densas de leitura rápida. */
+:root{
+  --campo:#7d0a0e; --campo-forte:#56060a; --giz:#f8f5f3; --papel:#ffffff; --tinta:#1d1414; --tinta-suave:#6a5a58;
+  --linha:#e6dcd8; --ouro:#986000; --ouro-fundo:#fdf1d2; --sobe:#1f7a45; --desce:#b3261e; --serieb:#7a5a2b; --sobre-campo:#fff6e6; --barra:#9b1218; --link:#8a0d12; --dourado:#f7c531;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --texto:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --campo:#5e080b; --campo-forte:#3d0407; --giz:#140d0d; --papel:#1e1515; --tinta:#f2e9e6; --tinta-suave:#b3a09c;
+  --linha:#352726; --ouro:#f0b93a; --ouro-fundo:#33270f; --sobe:#5fcf8c; --desce:#ff8a80; --serieb:#d1ac72; --sobre-campo:#fff3dc; --barra:#d8474c; --link:#f0b93a; --dourado:#f7c531; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --campo:#5e080b; --campo-forte:#3d0407; --giz:#140d0d; --papel:#1e1515; --tinta:#f2e9e6; --tinta-suave:#b3a09c;
+  --linha:#352726; --ouro:#f0b93a; --ouro-fundo:#33270f; --sobe:#5fcf8c; --desce:#ff8a80; --serieb:#d1ac72; --sobre-campo:#fff3dc; --barra:#d8474c; --link:#f0b93a; --dourado:#f7c531; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--giz);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.5}
+.faixa{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.miolo{max-width:1040px;margin:0 auto}
+header.topo{background:var(--campo);color:var(--sobre-campo)}
+header.topo .miolo{padding-block:28px 22px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.marca{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,8vw,4.4rem);line-height:.9;letter-spacing:.01em;text-transform:uppercase;margin:0}
+.escudo{display:flex;align-items:center;gap:18px}
+.escudo{--eh:clamp(84px,18vw,118px)}.escudo img{height:var(--eh);width:auto;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}.escudo img.cheio{height:calc(var(--eh)*612/313);margin:calc(var(--eh)*-131/313) calc(var(--eh)*-51/313) calc(var(--eh)*-168/313) calc(var(--eh)*-51/313)}
+.marca small{display:block;font-size:.3em;font-weight:600;letter-spacing:.22em;opacity:.85;margin-bottom:8px}
+.selo{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-align:right;line-height:1.3}
+.selo b{color:var(--dourado);font-weight:700}
+nav.abas{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--campo-forte)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--campo)}
+nav.abas .miolo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.abas a{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sobre-campo);opacity:.72;text-decoration:none;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.abas a[aria-current="page"]{opacity:1;border-bottom-color:var(--dourado)}
+nav.abas a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+main .miolo{padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+h2{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;margin:0}
+p{margin:0;max-width:65ch}
+main a{color:var(--link);font-weight:600}
+.nota{color:var(--tinta-suave);font-size:.9rem}
+.bloco{display:flex;flex-direction:column;gap:12px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--tinta);border-bottom:1px solid var(--linha)}
+.numeros div{padding:14px 12px 12px 0}
+.numeros b{display:block;font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.numeros span{font-size:.82rem;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.07em}
+.rolagem{overflow-x:auto;background:var(--papel);border:1px solid var(--linha);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+td.pos{font-family:var(--display);font-weight:700;font-size:1.15rem;width:1%;white-space:nowrap}
+td.time b{font-weight:600}
+td.time span{display:block;font-size:.82rem;color:var(--tinta-suave)}
+tr.premio td.pos{color:var(--ouro)}
+tr.premio{background:var(--ouro-fundo)}
+tr.clicavel{cursor:pointer}
+tr.clicavel:hover td.time b{text-decoration:underline}
+.sobe{color:var(--sobe)}.desce{color:var(--desce)}
+.pilula{display:inline-block;font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pilula.mundial{color:var(--ouro)}.pilula.serieb{color:var(--serieb)}
+.controles{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:inherit;color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0}
+input[type=search]{flex:1 1 220px}
+button.acao{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;background:var(--campo);color:var(--sobre-campo);border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.grade>*{min-width:0}
+dl.lista{margin:0;display:grid;grid-template-columns:auto 1fr auto;gap:0}
+dl.lista>*{padding:8px 0;border-bottom:1px solid var(--linha);margin:0}
+dl.lista dt{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-suave);padding-right:14px;white-space:nowrap}
+dl.lista dd.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;padding-left:10px;white-space:nowrap}
+.ficha{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ficha svg{width:100%;height:auto;display:block}
+.ideia{border-top:2px solid var(--tinta);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.ideia .etq{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ouro)}
+ol.passos{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px;max-width:70ch}
+.aviso{border-left:3px solid var(--ouro);padding:4px 0 4px 14px;color:var(--tinta-suave);font-size:.92rem;max-width:70ch}
+.vivo{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--desce)}
+.vivo::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+ul.jog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 20px}
+ul.jog li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+ul.jog small{color:var(--tinta-suave)}
+td.status{white-space:nowrap;font-size:.85rem;color:var(--tinta-suave)}
+form.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:460px}
+form.cartao label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--tinta-suave)}
+form.cartao input,form.cartao select{font:inherit;color:var(--tinta);background:var(--giz);border:1px solid var(--linha);border-radius:6px;padding:9px 10px;width:100%}
+button.liso{font:inherit;background:none;border:0;color:var(--link);font-weight:600;cursor:pointer;padding:0;text-align:left}
+.msg{font-size:.92rem;min-height:1.3em}.msg.erro{color:var(--desce)}.msg.ok{color:var(--sobe)}
+tr.meu td.time b::after{content:" · meu time";font-family:var(--display);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro)}
+.selo a{color:inherit}
+footer .miolo{padding-block:20px 32px;color:var(--tinta-suave);font-size:.85rem;border-top:1px solid var(--linha)}
+@media (max-width:520px){td,th{padding:8px 8px}.oculta-estreito{display:none}.selo{text-align:left}}
+</style>
+
+<header class="topo faixa"><div class="miolo">
+  <div class="escudo"><img class="cheio" src="img/logo.png" alt="Escudo da liga Osbartira" width="108" height="110"><h1 class="marca"><small>Cartola FC · desde 2011</small>Osbartira</h1></div>
+  <div class="selo"><b>16 anos de tradição</b><br><a href="#minha-area">Temporada 2027 · pré-inscrição aberta</a></div>
+</div></header>
+<nav class="abas faixa" aria-label="Seções"><div class="miolo" id="abas"></div></nav>
+
+<main class="faixa"><div class="miolo" id="conteudo"></div></main>
+<footer class="faixa"><div class="miolo" id="rodape"></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script src="config.js"></script><script src="extras.js"></script><link rel="stylesheet" href="mais.css"><script src="mais1.js"></script><script src="mais2.js"></script>
+<script>
+(async () => {
+let D = /*DADOS*/null, H = /*HISTORIA*/null, P = /*PREMIOS*/null, ST = null;
+const PUBLICO = !D;
+const alvo = document.getElementById('conteudo');
+const api = c => fetch('api/cartola/' + c).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+if (PUBLICO) {
+  alvo.innerHTML = '<p class="nota">Carregando a classificação…</p>';
+  try {
+    [D, H, P] = await Promise.all(['dados/dados2026.json', 'dados/historia.json', 'dados/premios2026.json'].map(u => fetch(u).then(r => r.json())));
+  } catch (e) { alvo.innerHTML = '<p class="aviso">Não foi possível carregar os dados da liga. Atualize a página em instantes.</p>'; return; }
+  // Completa rodadas encerradas depois da última gravada no arquivo, direto do Cartola.
+  try {
+    const st = ST = await api('mercado/status');
+    const fim = (st.game_over || st.status_mercado === 6) ? 38 : st.rodada_atual - 1;
+    for (let r = D.ult + 1; r <= fim; r++) {
+      let pts = ler('osb' + D.temporada + '-r' + r);
+      if (!pts) {
+        pts = {}; const fila = [...D.times];
+        await Promise.all(Array.from({length: 6}, async () => { for (let t; (t = fila.shift());) pts[t.id] = (await api('time/id/' + t.id + '/' + r)).pontos ?? null; }));
+        guardar('osb' + D.temporada + '-r' + r, pts);
+      }
+      D.times.forEach(t => { t.p[r - 1] = pts[t.id] ?? null; });
+      D.ult = r;
+    }
+  } catch (e) { /* segue com as rodadas já gravadas */ }
+}
+const MESES = ['', 'Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => v == null ? '–' : v.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const T = D.times, ULT = D.ult;
+const soma = (t, a, b) => { let s = 0; for (let r = a; r <= Math.min(b, ULT); r++) s += t.p[r-1] || 0; return s; };
+const ordenar = (a, b, chave) => [...T].map(t => ({t, v: chave ? chave(t) : soma(t, a, b)})).sort((x, y) => y.v - x.v);
+const geral = ordenar(1, ULT), anterior = ordenar(1, ULT - 1), ate33 = ordenar(1, 33);
+const posDe = (lista) => new Map(lista.map((x, i) => [x.t.id, i + 1]));
+const posAnt = posDe(anterior), pos33 = posDe(ate33), posGeral = posDe(geral);
+const mediaRodada = r => T.reduce((s, t) => s + (t.p[r-1] || 0), 0) / T.length;
+
+const ABAS = [['inicio','Início'],['ao-vivo','Ao vivo'],['classificacao','Classificação'],['rodadas','Rodadas'],['competicoes','Competições'],['premios','Prêmios'],['novidades-2027','2027'],['historia','Hall da fama'],['minha-area','Minha área']];
+let meuTime = ler('osb-meu-time');
+document.getElementById('abas').innerHTML = ABAS.map(([h, n]) => `<a href="#${h}" data-aba="${h}">${n}</a>`).join('');
+document.getElementById('rodape').textContent = `Pontuações oficiais do Cartola FC, temporada ${D.temporada}, atualizadas até a rodada ${ULT}. Liga Osbartira, desde 2011.`;
+
+const linhaTime = (x, i, extra = '') => `<tr class="clicavel ${i < 8 && extra !== 'r' ? 'premio' : ''} ${x.t.id == meuTime ? 'meu' : ''}" data-id="${x.t.id}"><td class="pos">${i + 1}º</td><td class="time"><b>${esc(x.t.n)}</b><span>${esc(x.t.c)}</span></td>`;
+
+function telaInicio(){
+  const lider = geral[0], mit = mitada(), ultRod = ordenar(ULT, ULT)[0];
+  return `<div class="numeros">
+    <div><b>${T.length}</b><span>times em ${D.temporada}</span></div>
+    <div><b>R$ 8.000</b><span>em prêmios em ${D.temporada}</span></div>
+    <div><b>11</b><span>competições no ano</span></div>
+    <div><b>${ULT}/38</b><span>rodadas disputadas</span></div></div>
+  <div class="grade">
+    <div class="bloco"><h2>Como está a liga</h2>
+      <dl class="lista">
+        <dt>Líder</dt><dd>${esc(lider.t.n)}</dd><dd class="v">${fmt(lider.v)}</dd>
+        <dt>Vice</dt><dd>${esc(geral[1].t.n)}</dd><dd class="v">${fmt(geral[1].v)}</dd>
+        <dt>Rodada ${ULT}</dt><dd>${esc(ultRod.t.n)}</dd><dd class="v">${fmt(ultRod.v)}</dd>
+        <dt>Mitada do ano</dt><dd>${esc(mit.t.n)} (R${mit.r})</dd><dd class="v">${fmt(mit.v)}</dd>
+      </dl>
+      <p class="nota">A diferença entre o 1º e o 8º, última vaga premiada, é de ${fmt(lider.v - geral[7].v)} pontos.</p>
+    </div>
+    <div class="bloco"><h2>Top 8 · zona de prêmio</h2>
+      <div class="rolagem"><table><tbody>${geral.slice(0, 8).map((x, i) => linhaTime(x, i) + `<td class="n"><b>${fmt(x.v)}</b></td></tr>`).join('')}</tbody></table></div>
+    </div>
+  </div>
+  <div class="bloco"><h2>Temporada 2027</h2>
+    <p>A Osbartira chega aos 16 anos. Para 2027 a meta é dobrar o número de times, com novas competições e este site mostrando tudo em tempo real: classificação, rodadas, copas e premiação.</p>
+    <p><a href="#minha-area">Fazer a pré-inscrição para 2027</a> · <a href="#novidades-2027">Ver as novidades em estudo</a></p>
+  </div>`;
+}
+
+function telaClassificacao(){
+  const linhas = geral.map((x, i) => {
+    const d = posAnt.get(x.t.id) - (i + 1);
+    const mov = d > 0 ? `<span class="sobe">▲ ${d}</span>` : d < 0 ? `<span class="desce">▼ ${-d}</span>` : '<span class="nota">=</span>';
+    const p33 = pos33.get(x.t.id);
+    const tag = p33 <= 14 ? '<span class="pilula mundial">Mundial</span>' : p33 > T.length - 32 ? '<span class="pilula serieb">Série B</span>' : '';
+    return linhaTime(x, i) + `<td class="oculta-estreito">${tag}</td><td class="n oculta-estreito">${mov}</td><td class="n oculta-estreito">${fmt(x.t.p[ULT-1])}</td><td class="n"><b>${fmt(x.v)}</b></td></tr>`;
+  }).join('');
+  return `<div class="bloco"><h2>Classificação geral · após a rodada ${ULT}</h2>
+    <p class="nota">Os 8 primeiros são premiados. Mundial: 14 primeiros ao fim da rodada 33. Série B (Taça Fucilinii F.C): 32 últimos ao fim da rodada 33. Toque em um time para ver a campanha.</p>
+    <div class="controles"><input type="search" id="busca" placeholder="Buscar time ou cartoleiro" aria-label="Buscar time ou cartoleiro"></div>
+    <div id="ficha"></div>
+    <div class="rolagem"><table id="tabGeral"><thead><tr><th>Pos</th><th>Time</th><th class="oculta-estreito">Vaga</th><th class="n oculta-estreito">Mov.</th><th class="n oculta-estreito">R${ULT}</th><th class="n">Total</th></tr></thead><tbody>${linhas}</tbody></table></div></div>`;
+}
+
+function fichaTime(id){
+  const t = T.find(x => x.id == id); if (!t) return '';
+  const W = 640, Hh = 190, m = {l: 34, r: 8, t: 12, b: 24}, n = ULT;
+  const max = Math.ceil(Math.max(...T.flatMap(x => x.p.map(v => v || 0))) / 50) * 50;
+  const bw = (W - m.l - m.r) / n, y = v => m.t + (Hh - m.t - m.b) * (1 - v / max);
+  let barras = '', eixo = '', medias = [];
+  for (let r = 1; r <= n; r++){
+    const v = t.p[r-1] || 0, x = m.l + (r - 1) * bw;
+    barras += `<rect x="${(x + 1.5).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${(y(0) - y(v)).toFixed(1)}" fill="var(--barra)"><title>Rodada ${r}: ${fmt(t.p[r-1])}</title></rect>`;
+    medias.push(`${(x + bw / 2).toFixed(1)},${y(mediaRodada(r)).toFixed(1)}`);
+    if (r === 1 || r % 5 === 0) eixo += `<text x="${(x + bw / 2).toFixed(1)}" y="${Hh - 6}" text-anchor="middle" font-size="11" fill="var(--tinta-suave)">${r}</text>`;
+  }
+  for (let v = 0; v <= max; v += 50) eixo += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linha)" stroke-width="1"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--tinta-suave)">${v}</text>`;
+  const melhor = t.p.reduce((a, v, i) => (v || 0) > a.v ? {v, r: i + 1} : a, {v: -1, r: 0});
+  return `<div class="ficha"><div class="controles" style="justify-content:space-between"><h3>${esc(t.n)} · ${posGeral.get(t.id)}º lugar</h3><button class="acao" id="fecharFicha">Fechar</button></div>
+    <p class="nota">${esc(t.c)} · total ${fmt(soma(t, 1, ULT))} · média ${fmt(soma(t, 1, ULT) / ULT)} por rodada · melhor rodada: R${melhor.r} com ${fmt(melhor.v)}</p>
+    <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Pontos por rodada de ${esc(t.n)}">${eixo}${barras}<polyline points="${medias.join(' ')}" fill="none" stroke="var(--ouro)" stroke-width="2"/></svg>
+    <p class="nota">Barras: pontos do time em cada rodada. Linha dourada: média da liga.</p>
+    <div class="controles"><label for="cmpSel" class="nota">Comparar com</label><select id="cmpSel" data-base="${t.id}"><option value="">Escolha um time</option>${[...T].filter(x => x.id !== t.id).sort((a, b) => a.n.localeCompare(b.n, 'pt-BR')).map(x => `<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select></div>
+    <div id="cmp"></div></div>`;
+}
+
+function telaRodadas(r){
+  r = r || ULT;
+  const lista = ordenar(r, r), med = mediaRodada(r);
+  const ops = Array.from({length: ULT}, (_, i) => `<option value="${i + 1}" ${i + 1 === r ? 'selected' : ''}>Rodada ${i + 1}</option>`).join('');
+  return `<div class="bloco"><h2>Rodada a rodada</h2>
+    <div class="controles"><label for="selRodada" class="nota">Escolha a rodada</label><select id="selRodada">${ops}</select><span class="nota">${MESES[D.mes[r]]} · média da liga ${fmt(med)}</span></div>
+    <div class="rolagem"><table><thead><tr><th>Pos</th><th>Time</th><th class="n">vs. média</th><th class="n">Pontos</th></tr></thead><tbody>${lista.map((x, i) => {
+      const d = x.v - med;
+      return linhaTime(x, i, 'r') + `<td class="n ${d >= 0 ? 'sobe' : 'desce'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))}</td><td class="n"><b>${fmt(x.t.p[r-1])}</b></td></tr>`;
+    }).join('')}</tbody></table></div></div>`;
+}
+
+function mitada(){ let m = {v: -1}; T.forEach(t => t.p.forEach((v, i) => { if ((v || 0) > m.v) m = {v, t, r: i + 1}; })); return m; }
+function telaCompeticoes(){
+  const porMes = {}; for (let r = 1; r <= ULT; r++) (porMes[D.mes[r]] ||= []).push(r);
+  const totalRod = {}; for (const r in D.mes) totalRod[D.mes[r]] = (totalRod[D.mes[r]] || 0) + 1;
+  const meses = Object.keys(porMes).map(Number).filter(m => totalRod[m] > 1).map(m => {
+    const rs = porMes[m], top = ordenar(0, 0, t => rs.reduce((s, r) => s + (t.p[r-1] || 0), 0))[0];
+    const aberto = rs.length < totalRod[m];
+    return `<dt>${MESES[m]}</dt><dd>${esc(top.t.n)}${aberto ? ' <span class="nota">(parcial)</span>' : ''}</dd><dd class="v">${fmt(top.v)}</dd>`;
+  }).join('');
+  const t1 = ordenar(1, 19)[0], t2 = ordenar(20, 38)[0], m = mitada();
+  const mundial = ate33.slice(0, 14), serieb = ate33.slice(-32);
+  return `<div class="grade">
+    <div class="bloco"><h2>Ganhadores do mês</h2><dl class="lista">${meses}</dl><p class="nota">R$ 70 por mês. Meses com uma rodada só (janeiro e dezembro) e junho, parado pela Copa, não premiam.</p></div>
+    <div class="bloco"><h2>Turnos e mitada</h2><dl class="lista">
+      <dt>1º turno</dt><dd>${esc(t1.t.n)}</dd><dd class="v">${fmt(t1.v)}</dd>
+      <dt>2º turno</dt><dd>${esc(t2.t.n)} <span class="nota">(parcial)</span></dd><dd class="v">${fmt(t2.v)}</dd>
+      <dt>Mitada do ano</dt><dd>${esc(m.t.n)} · R${m.r}</dd><dd class="v">${fmt(m.v)}</dd></dl>
+      <p class="nota">R$ 140 para cada campeão de turno e para a maior pontuação em uma única rodada.</p></div>
+  </div>
+  <div class="grade">
+    <div class="bloco"><h2>Mundial · vagas pela liga</h2><p class="nota">14 primeiros ao fim da rodada 33. As outras 18 vagas vêm das Copinhas, Libertadores, Sul-Americana e ganhadores do mês.</p>
+      <div class="rolagem"><table><tbody>${mundial.map((x, i) => `<tr class="clicavel" data-id="${x.t.id}"><td class="pos">${i + 1}º</td><td class="time"><b>${esc(x.t.n)}</b><span>${esc(x.t.c)}</span></td><td class="n">${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="bloco"><h2>Série B · Taça Fucilinii F.C</h2><p class="nota">32 últimos ao fim da rodada 33. O campeão ganha meia inscrição de 2027 e batiza a taça do ano seguinte.</p>
+      <div class="rolagem"><table><tbody>${serieb.map((x, i) => `<tr class="clicavel" data-id="${x.t.id}"><td class="pos">${T.length - 31 + i}º</td><td class="time"><b>${esc(x.t.n)}</b><span>${esc(x.t.c)}</span></td><td class="n">${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>
+  <div class="bloco"><h2>Copinhas, Libertadores, Sul-Americana, Recopa e Supercopa</h2>
+    <p class="aviso">Estas competições dependem dos sorteios de grupos e chaves, que hoje ficam no WhatsApp. Com os confrontos cadastrados, o site calcula placares, tabelas de grupo e avança as chaves sozinho a cada rodada.</p></div>`;
+}
+
+function telaNovidades(){
+  const ideias = [
+    ['Dobra a liga','Liga de Duplas','Cada novato forma dupla com quem o indicou. Soma dos dois times no ano. A dupla campeã leva prêmio e quem indica ganha desconto na inscrição seguinte.'],
+    ['Emoção toda rodada','Resta Um','A cada rodada, os piores pontuadores são eliminados. Quem sobrar na última rodada leva tudo. Mantém o fundo da tabela jogando até o fim.'],
+    ['Rivalidade','Copa das Torcidas','Os times são agrupados pelo clube do coração do cartoleiro. Vale a média da torcida. Athletico x Coritiba x Paraná vira assunto no grupo toda semana.'],
+    ['Constância','Rei da Regularidade','Ganha quem ficar mais vezes no top 10 da rodada. Premia quem joga bem o ano inteiro e não só quem mita uma vez.'],
+    ['Mercado','Tubarão do Mercado','Maior valorização de patrimônio em cartoletas no ano. Uma disputa paralela para quem gosta de garimpar jogador barato.'],
+    ['Acesso e descenso','Séries A e B por turno','O 1º turno define as divisões. No 2º turno, cada série tem sua própria tabela e prêmio. Ninguém fica sem objetivo no returno.'],
+    ['Tradição','Copa dos Fundadores','Mata-mata só entre quem está na liga há 10 anos ou mais. Troféu simbólico e lugar fixo no hall da fama.'],
+  ];
+  return `<div class="bloco"><h2>Novas competições em estudo para 2027</h2><p>Ideias em estudo pela diretoria para os 16 anos da liga. Todas usam só a pontuação oficial do Cartola, então o site apura sozinho.</p></div>
+  <div class="grade">${ideias.map(([e, n, d]) => `<div class="ideia"><span class="etq">${e}</span><h3>${n}</h3><p>${d}</p></div>`).join('')}</div>
+  ${PUBLICO ? `<div class="bloco"><h2>Garanta sua vaga</h2><p>Crie sua conta, vincule seu time e registre a pré-inscrição. Quem indicar um novato forma dupla com ele em 2027.</p><p><a href="#minha-area">Fazer a pré-inscrição</a></p></div>` : `<div class="bloco"><h2>De 84 para 168 times</h2>
+    <div class="numeros">${H.evolucao.map(a => `<div><b>${a.times}</b><span>times em ${a.ano} · ${brl(a.premios)}</span></div>`).join('')}</div>
+    <p>A liga já teve 160 times em 2021. Dobrar em 2027 é voltar ao tamanho que ela já teve.</p>
+    <ol class="passos">
+      <li><b>Chamar de volta quem saiu.</b> 28 times de 2025 não se inscreveram em 2026. São o público mais fácil de reconquistar, com mensagem pessoal e o link do site.</li>
+      <li><b>Indicação com vantagem.</b> Quem traz um novato ganha desconto e forma dupla com ele na Liga de Duplas.</li>
+      <li><b>Pré-inscrição em dezembro.</b> Lote de fundador com preço de 2026 para quem confirmar até o fim do ano, enquanto a final ainda está quente no grupo.</li>
+      <li><b>Site como vitrine.</b> Link público com classificação, prêmios pagos e hall da fama. Quem recebe o convite vê que a liga é séria e paga.</li>
+      <li><b>Resumo da rodada pronto para compartilhar.</b> Uma imagem por rodada com líder, mito, lanterna e resultados das copas, para status e grupos.</li>
+      <li><b>Festa de premiação dos 16 anos.</b> Entrega do troféu e sorteio das chaves de 2027 em um encontro, com transmissão para quem é de fora.</li>
+    </ol></div>`}`;
+}
+
+function telaHistoria(){
+  return `<div class="bloco"><h2>Campeões de 2025</h2><p class="nota">${H.c2025.times} times e ${brl(H.c2025.premios)} distribuídos.</p>
+    <div class="rolagem"><table><thead><tr><th>Competição</th><th>Campeão</th><th class="n oculta-estreito">Prêmio</th></tr></thead><tbody>${H.c2025.titulos.map(([c, t, p]) => `<tr><td>${c}</td><td class="time"><b>${esc(t)}</b></td><td class="n oculta-estreito">${brl(p)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="bloco"><h2>Top 10 da liga em 2025</h2>
+    <div class="rolagem"><table><tbody>${H.c2025.top10.map(([t, p], i) => `<tr class="${i < 9 ? 'premio' : ''}"><td class="pos">${i + 1}º</td><td class="time"><b>${esc(t)}</b></td><td class="n">${fmt(p)}</td></tr>`).join('')}</tbody></table></div></div>
+  <p class="aviso">Os campeões de 2011 a 2024 ainda não estão aqui. Com os nomes de cada ano, esta página vira a galeria completa dos 16 anos.</p>`;
+}
+
+// ---------- Comparador ----------
+function comparar(idA, idB){
+  const a = T.find(x => x.id == idA), b = T.find(x => x.id == idB); if (!a || !b) return '';
+  let va = 0, vb = 0, emp = 0; const dif = [];
+  for (let r = 1; r <= ULT; r++) { const d = (a.p[r-1] || 0) - (b.p[r-1] || 0); dif.push(d); if (Math.abs(d) < 0.005) emp++; else d > 0 ? va++ : vb++; }
+  const W = 640, Hh = 150, m = {l: 34, r: 8, t: 10, b: 22}, max = Math.max(20, Math.ceil(Math.max(...dif.map(Math.abs)) / 20) * 20), bw = (W - m.l - m.r) / ULT;
+  const y = v => m.t + (Hh - m.t - m.b) * (1 - (v + max) / (2 * max));
+  let g = `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--tinta-suave)" stroke-width="1"/>`;
+  for (const v of [max, -max]) g += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--tinta-suave)">${v > 0 ? '+' : '−'}${Math.abs(v)}</text>`;
+  dif.forEach((d, i) => { const x = m.l + i * bw + 1.5, top = Math.min(y(d), y(0)); g += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${Math.max(1, Math.abs(y(d) - y(0))).toFixed(1)}" fill="${d >= 0 ? 'var(--barra)' : 'var(--tinta-suave)'}"><title>Rodada ${i + 1}: ${fmt(a.p[i])} x ${fmt(b.p[i])}</title></rect>`; if (i === 0 || (i + 1) % 5 === 0) g += `<text x="${(x + bw / 2).toFixed(1)}" y="${Hh - 5}" text-anchor="middle" font-size="11" fill="var(--tinta-suave)">${i + 1}</text>`; });
+  const lin = (rot, x, yv) => `<tr><td>${rot}</td><td class="n"><b>${x}</b></td><td class="n"><b>${yv}</b></td></tr>`;
+  const mel = t => fmt(Math.max(...t.p.slice(0, ULT).map(v => v || 0)));
+  return `<div class="rolagem"><table><thead><tr><th></th><th class="n">${esc(a.n)}</th><th class="n">${esc(b.n)}</th></tr></thead><tbody>
+    ${lin('Posição na liga', posGeral.get(a.id) + 'º', posGeral.get(b.id) + 'º')}${lin('Total', fmt(soma(a, 1, ULT)), fmt(soma(b, 1, ULT)))}
+    ${lin('Rodadas vencidas no confronto', va, vb)}${lin('1º turno', fmt(soma(a, 1, 19)), fmt(soma(b, 1, 19)))}${lin('2º turno', fmt(soma(a, 20, 38)), fmt(soma(b, 20, 38)))}${lin('Melhor rodada', mel(a), mel(b))}</tbody></table></div>
+    <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Diferença de pontos por rodada">${g}</svg>
+    <p class="nota">Diferença por rodada: barra colorida para cima, ${esc(a.n)} fez mais; barra cinza para baixo, ${esc(b.n)} fez mais.${emp ? ' Empates: ' + emp + '.' : ''}</p>`;
+}
+
+// ---------- Prêmios ----------
+function telaPremios(){
+  if (!P) return '<p class="aviso">Tabela de prêmios indisponível.</p>';
+  const fim = ULT >= 38, pago = c => P.pagos.includes(c), linhas = [];
+  const add = (comp, pos, valor, quem, definido) => { const c = comp + ' · ' + pos; linhas.push(`<tr><td>${comp}<span class="nota" style="display:block">${pos}</span></td><td class="time"><b>${quem ? esc(quem) : '<span class="nota">a definir</span>'}</b></td><td class="status">${pago(c) ? '<span class="sobe">Pago</span>' : definido ? 'Definido' : quem ? 'Liderando' : 'Em disputa'}</td><td class="n"><b>${brl(valor)}</b></td></tr>`); };
+  P.liga.forEach((v, i) => add('Liga', (i + 1) + 'º lugar', v, geral[i].t.n, fim));
+  const porMes = {}; for (let r = 1; r <= ULT; r++) (porMes[D.mes[r]] ||= []).push(r);
+  const totalRod = {}; for (const r in D.mes) totalRod[D.mes[r]] = (totalRod[D.mes[r]] || 0) + 1;
+  Object.keys(totalRod).map(Number).filter(m => totalRod[m] > 1).forEach(m => { const rs = porMes[m]; add('Ganhador do mês', MESES[m], P.mes, rs ? ordenar(0, 0, t => rs.reduce((s, r) => s + (t.p[r-1] || 0), 0))[0].t.n : null, !!rs && rs.length === totalRod[m]); });
+  add('Campeão do turno', '1º turno', P.turno, ordenar(1, 19)[0].t.n, ULT >= 19);
+  add('Campeão do turno', '2º turno', P.turno, ULT >= 20 ? ordenar(20, 38)[0].t.n : null, fim);
+  add('Mitada do ano', 'Maior pontuação em uma rodada', P.mitada, mitada().t.n, fim);
+  P.copas.forEach(([c, pos, v]) => { const q = P.definidos[c + ' · ' + pos]; add(c, pos, v, q || null, !!q); });
+  const dinheiro = P.liga.reduce((a, b) => a + b, 0) + P.mes * Object.values(totalRod).filter(n => n > 1).length + 2 * P.turno + P.mitada + P.copas.reduce((s, c) => s + c[2], 0);
+  return `<div class="bloco"><h2>Prêmios de ${D.temporada}</h2>
+    <div class="numeros"><div><b>${brl(P.total)}</b><span>em prêmios no ano</span></div><div><b>${linhas.length}</b><span>prêmios em dinheiro</span></div><div><b>${brl(dinheiro)}</b><span>em dinheiro</span></div><div><b>${P.pagos.length}</b><span>já pagos</span></div></div>
+    <p class="nota">${esc(P.extras)} Toda a premiação é paga de uma vez, depois da última rodada do Brasileirão. Esta página mostra quem está levando cada prêmio agora e marca cada pagamento feito.</p>
+    <div class="rolagem"><table><thead><tr><th>Prêmio</th><th>Quem leva</th><th>Situação</th><th class="n">Valor</th></tr></thead><tbody>${linhas.join('')}</tbody></table></div>
+    <p class="nota">Copinhas, Libertadores, Sul-Americana, Recopa, Supercopa e Mundial aparecem aqui assim que a diretoria registrar os resultados.</p></div>`;
+}
+
+// ---------- Ao vivo: parciais da rodada em andamento e raio-x da última rodada ----------
+let vivo = {esc: null, pts: null, hora: null, erro: null, rodada: null, relogio: null, carregando: false};
+async function escalacoes(r, emAndamento){
+  const chave = 'osb' + D.temporada + '-esc2-' + r; let e = ler(chave); if (e) return e;
+  e = {t: {}, n: {}}; const fila = [...T]; let falhas = 0;
+  await Promise.all(Array.from({length: 6}, async () => { for (let t; (t = fila.shift());) {
+    try { const x = await api('time/id/' + t.id + (emAndamento ? '' : '/' + r));
+      e.t[t.id] = {a: (x.atletas || []).map(a => a.atleta_id), c: x.capitao_id || 0, b: (x.reservas || []).map(a => a.atleta_id), l: x.reserva_luxo_id || 0};
+      (x.atletas || []).concat(x.reservas || []).forEach(a => { e.n[a.atleta_id] = [a.apelido, a.clube_id, a.posicao_id]; });
+    } catch (err) { falhas++; e.t[t.id] = {a: [], c: 0}; } } }));
+  if (!falhas) guardar(chave, e);
+  e.falhas = falhas; return e;
+}
+const parcialDe = (id) => { const x = vivo.esc.t[id], P = vivo.pts.atletas, N = vivo.esc.n, fim = vivo.fim || {}; const jg = a => !!P[a] && P[a].entrou_em_campo !== false, pos = a => (N[a] || [])[2], acabou = a => !!fim[(N[a] || [])[1]], val = a => (P[a] && P[a].pontuacao) || 0; let tit = x.a.map(a => ({a, cap: a === x.c})); const banco = [...(x.b || [])]; if (vivo.aoVivo) { tit = tit.map(t => { if (pos(t.a) === 6 || jg(t.a) || !acabou(t.a)) return t; const i = banco.findIndex(b => pos(b) === pos(t.a) && jg(b)); if (i < 0) return t; return {a: banco.splice(i, 1)[0], cap: t.cap, sub: true}; }); const l = x.l; if (l && banco.includes(l) && jg(l) && acabou(l)) { const mesma = tit.filter(t => pos(t.a) === pos(l)); if (mesma.length && mesma.every(t => jg(t.a) && acabou(t.a))) { const pior = mesma.reduce((m, t) => val(t.a) < val(m.a) ? t : m); if (val(l) > val(pior.a)) tit = tit.map(t => t === pior ? {a: l, cap: t.cap, sub: true, luxo: true} : t); } } } let s = 0, n = 0; tit.forEach(t => { const p = P[t.a]; if (p) { n++; s += (p.pontuacao || 0) * (t.cap ? 1.5 : 1); } }); return {s, n, de: tit.length, tit}; };
+const sigla = id => (vivo.pts.clubes && vivo.pts.clubes[id] && vivo.pts.clubes[id].abreviacao) || '';
+async function carregaVivo(){
+  if (vivo.carregando) return; vivo.carregando = true; vivo.erro = null;
+  try {
+    try { ST = await api('mercado/status'); } catch (e) { if (!ST) throw e; }
+    const aoVivo = ST.status_mercado === 2, r = aoVivo ? ST.rodada_atual : Math.min(ULT, ST.rodada_atual);
+    if (vivo.rodada !== r || !vivo.esc || vivo.esc.falhas) vivo.esc = await escalacoes(r, aoVivo);
+    const pts = await api(aoVivo ? 'atletas/pontuados' : 'atletas/pontuados/' + r); vivo.fim = {}; if (aoVivo) { try { (await api('partidas')).partidas.forEach(j => { if (j.status_transmissao_tr === 'ENCERRADA' || j.periodo_tr === 'POS_JOGO' || (j.timestamp && j.timestamp * 1000 + 9000000 < Date.now())) { vivo.fim[j.clube_casa_id] = 1; vivo.fim[j.clube_visitante_id] = 1; } }); } catch (e) {} }
+    vivo.pts = pts && pts.atletas ? pts : {atletas: {}, clubes: {}};
+    vivo.rodada = r; vivo.aoVivo = aoVivo; vivo.hora = new Date();
+  } catch (e) { vivo.erro = 'O Cartola não respondeu agora. Tentamos de novo em instantes.'; }
+  vivo.carregando = false;
+  if (location.hash.slice(1) === 'ao-vivo') { alvo.innerHTML = telaVivo(); clearTimeout(vivo.relogio); vivo.relogio = setTimeout(carregaVivo, vivo.aoVivo ? 60000 : vivo.erro ? 20000 : 600000); }
+}
+function telaVivo(){
+  if (!PUBLICO) return `<div class="bloco"><h2>Ao vivo</h2><p class="aviso">As parciais em tempo real e o raio-x da rodada funcionam no site público. Nesta prévia eles ficam desligados.</p></div>`;
+  if (!vivo.esc || !vivo.pts) { carregaVivo(); return `<div class="bloco"><h2>Ao vivo</h2><p class="${vivo.erro ? 'aviso' : 'nota'}">${vivo.erro || 'Buscando as escalações dos ' + T.length + ' times…'}</p></div>`; }
+  const r = vivo.rodada, lista = T.map(t => ({t, ...parcialDe(t.id)})).sort((a, b) => b.s - a.s);
+  const cont = {}, caps = {}; T.forEach(t => { const x = vivo.esc.t[t.id]; x.a.forEach(a => { cont[a] = (cont[a] || 0) + 1; }); if (x.c) caps[x.c] = (caps[x.c] || 0) + 1; });
+  const nome = a => { const n = vivo.esc.n[a] || []; return `${esc(n[0] || 'Jogador')} <small>${esc(sigla(n[1]))}</small>`; };
+  const top = (o, k) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, k).map(([a, q]) => { const p = vivo.pts.atletas[a]; return `<li><span>${nome(a)}</span><span><b>${q}</b> <small>times${p ? ' · ' + fmt(p.pontuacao) + ' pts' : ''}</small></span></li>`; }).join('');
+  let cab, tabela;
+  if (vivo.aoVivo) {
+    const proj = T.map(t => ({t, v: soma(t, 1, ULT) + parcialDe(t.id).s})).sort((a, b) => b.v - a.v), pp = new Map(proj.map((x, i) => [x.t.id, i + 1]));
+    cab = `<h2>Rodada ${r} <span class="vivo">ao vivo</span></h2><p class="nota">Atualizado às ${vivo.hora.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}, renova a cada minuto. A parcial considera capitão (1,5x) e, nos jogos já encerrados, banco de reservas e reserva de luxo. O número oficial é o que o Cartola fechar. Toque em um time para ver a escalação.</p>`;
+    tabela = `<thead><tr><th>Pos</th><th>Time</th><th class="n oculta-estreito">Pontuando</th><th class="n">Parcial</th><th class="n">Geral projetado</th></tr></thead><tbody>${lista.map((x, i) => { const d = posGeral.get(x.t.id) - pp.get(x.t.id); return `<tr class="clicavel ${x.t.id == meuTime ? 'meu' : ''}" data-esc="${x.t.id}"><td class="pos">${i + 1}º</td><td class="time"><b>${esc(x.t.n)}</b><span>${esc(x.t.c)}</span></td><td class="n oculta-estreito">${x.n}/${x.de}</td><td class="n"><b>${fmt(x.s)}</b></td><td class="n">${pp.get(x.t.id)}º ${d > 0 ? `<span class="sobe">▲${d}</span>` : d < 0 ? `<span class="desce">▼${-d}</span>` : ''}</td></tr>`; }).join('')}</tbody>`;
+  } else {
+    const f = ST && ST.fechamento, quando = f ? new Date(f.timestamp * 1000).toLocaleString('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) : null;
+    const of = ordenar(r, r);
+    cab = `<h2>Raio-x da rodada ${r}</h2><p class="nota">${ST && ST.status_mercado === 1 && quando ? `Mercado aberto. A rodada ${ST.rodada_atual} fecha ${quando}. ` : ''}Quando a bola rolar, esta página mostra as parciais de todos os times em tempo real.</p>
+      <dl class="lista"><dt>Mito da rodada</dt><dd>${esc(of[0].t.n)}</dd><dd class="v">${fmt(of[0].v)}</dd><dt>Lanterna</dt><dd>${esc(of[of.length - 1].t.n)}</dd><dd class="v">${fmt(of[of.length - 1].v)}</dd><dt>Média da liga</dt><dd></dd><dd class="v">${fmt(mediaRodada(r))}</dd></dl>`;
+    tabela = `<thead><tr><th>Pos</th><th>Time</th><th class="n">Pontos</th></tr></thead><tbody>${of.map((x, i) => `<tr class="clicavel ${x.t.id == meuTime ? 'meu' : ''}" data-esc="${x.t.id}"><td class="pos">${i + 1}º</td><td class="time"><b>${esc(x.t.n)}</b><span>${esc(x.t.c)}</span></td><td class="n"><b>${fmt(x.t.p[r-1])}</b></td></tr>`).join('')}</tbody>`;
+  }
+  return `<div class="bloco">${cab}${vivo.erro ? `<p class="aviso">${vivo.erro}</p>` : ''}</div>
+    ${(() => { const raiox = `<div class="grade"><div class="bloco"><h3>Mais escalados na liga</h3><ul class="jog" style="grid-template-columns:1fr">${top(cont, 10)}</ul></div>
+      <div class="bloco"><h3>Capitães mais escolhidos</h3><ul class="jog" style="grid-template-columns:1fr">${top(caps, 6)}</ul></div></div>`,
+      placar = `<div id="escTime"></div><div class="bloco"><h3>${vivo.aoVivo ? 'Parciais' : 'Resultado da rodada'}</h3>${vivo.aoVivo ? '' : '<p class="nota">Toque em um time para ver a escalação.</p>'}<div class="rolagem"><table>${tabela}</table></div></div>`;
+      return vivo.aoVivo ? placar + raiox : raiox + placar; })()}`;
+}
+function escalacaoHtml(id){
+  const t = T.find(x => x.id == id), x = vivo.esc.t[id]; if (!t || !x) return '';
+  const itens = [...parcialDe(id).tit].sort((a, b) => ((vivo.esc.n[a.a] || [])[2] || 9) - ((vivo.esc.n[b.a] || [])[2] || 9)).map(tt => { const a = tt.a, n = vivo.esc.n[a] || [], p = vivo.pts.atletas[a], cap = tt.cap;
+    return `<li><span>${esc(n[0] || 'Jogador')}${cap ? ' <b>(C)</b>' : ''}${tt.sub ? ' <small>(' + (tt.luxo ? 'reserva de luxo' : 'entrou do banco') + ')</small>' : ''} <small>${esc(sigla(n[1]))}</small></span><span>${p ? `<b>${fmt((p.pontuacao || 0) * (cap ? 1.5 : 1))}</b>` : '<small>ainda não pontuou</small>'}</span></li>`; }).join('');
+  return `<div class="ficha"><div class="controles" style="justify-content:space-between"><h3>${esc(t.n)} · rodada ${vivo.rodada}</h3><button class="acao" id="fecharEsc">Fechar</button></div><ul class="jog">${itens || '<li>Time não escalou nesta rodada.</li>'}</ul></div>`;
+}
+
+// ---------- Minha área (login no Firebase) ----------
+const fb = window.firebase && window.FIREBASE_CONFIG ? (firebase.apps.length ? firebase.app() : firebase.initializeApp(window.FIREBASE_CONFIG)) : null;
+const auth = fb ? firebase.auth() : null, db = fb ? firebase.firestore() : null;
+let usuario = null, perfil = null, souAdmin = false, modoAuth = 'entrar', aviso = null;
+const ERROS = {'auth/invalid-email': 'E-mail inválido.', 'auth/user-not-found': 'E-mail ou senha incorretos.', 'auth/wrong-password': 'E-mail ou senha incorretos.', 'auth/invalid-login-credentials': 'E-mail ou senha incorretos.', 'auth/invalid-credential': 'E-mail ou senha incorretos.', 'auth/email-already-in-use': 'Já existe conta com este e-mail. Use Entrar.', 'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.', 'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.', 'auth/network-request-failed': 'Sem conexão. Tente de novo.', 'permission-denied': 'Sem permissão para gravar. Avise a diretoria.'};
+const traduz = e => ERROS[e && e.code] || 'Não deu certo. Tente de novo em instantes.';
+const dataBR = ms => new Date(ms).toLocaleDateString('pt-BR');
+const naAba = () => location.hash.slice(1) === 'minha-area';
+const redesenhaArea = () => { if (naAba()) alvo.innerHTML = telaMinhaArea(); };
+async function carregaPerfil(){
+  perfil = null; souAdmin = false;
+  if (!usuario) return;
+  try { const d = await db.collection('cartola_membros').doc(usuario.uid).get(); perfil = d.exists ? d.data() : {}; } catch (e) { perfil = {}; aviso = {t: 'erro', m: traduz(e)}; }
+  try { souAdmin = (await db.collection('cartola_admins').doc(usuario.uid).get()).exists; } catch (e) {}
+  if (perfil.timeId) { meuTime = perfil.timeId; guardar('osb-meu-time', meuTime); }
+}
+if (auth) auth.onAuthStateChanged(async u => { usuario = u; await carregaPerfil(); redesenhaArea(); });
+const msgHtml = () => aviso ? `<p class="msg ${aviso.t}" role="status">${esc(aviso.m)}</p>` : '<p class="msg" role="status"></p>';
+function telaMinhaArea(){
+  if (!auth) return `<div class="bloco"><h2>Minha área</h2><p class="aviso">O login funciona no site público da liga. Nesta prévia ele fica desligado.</p></div>`;
+  if (!usuario) {
+    const criar = modoAuth === 'criar', senha = modoAuth !== 'senha';
+    return `<div class="bloco"><h2>${criar ? 'Criar conta' : senha ? 'Entrar' : 'Recuperar senha'}</h2>
+      <p class="nota">Com a conta você marca seu time, faz a pré-inscrição de 2027 e acompanha o pagamento.</p>
+      <form class="cartao" id="fAuth" novalidate>${senha ? '<button class="acao" type="button" id="entrarGoogle">Entrar com Google</button><span class="nota">ou use e-mail e senha:</span>' : ''}
+        ${criar ? '<label>Seu nome<input id="aNome" autocomplete="name" required></label>' : ''}
+        <label>E-mail<input id="aEmail" type="email" autocomplete="email" required></label>
+        ${senha ? `<label>Senha<input id="aSenha" type="password" autocomplete="${criar ? 'new-password' : 'current-password'}" required></label>` : ''}
+        <button class="acao" type="submit">${criar ? 'Criar conta' : senha ? 'Entrar' : 'Enviar link de recuperação'}</button>
+        ${msgHtml()}
+        <button class="liso" type="button" data-modo="${criar ? 'entrar' : 'criar'}">${criar ? 'Já tenho conta' : 'Criar uma conta'}</button>
+        ${senha && !criar ? '<button class="liso" type="button" data-modo="senha">Esqueci a senha</button>' : ''}
+        ${!senha ? '<button class="liso" type="button" data-modo="entrar">Voltar para Entrar</button>' : ''}
+      </form></div>`;
+  }
+  if (!perfil) return '<p class="nota">Carregando sua área…</p>';
+  const pre = perfil.pre2027, ops = [...T].sort((a, b) => a.n.localeCompare(b.n, 'pt-BR')).map(t => `<option value="${t.id}" ${t.id == perfil.timeId ? 'selected' : ''}>${esc(t.n)} · ${esc(t.c)}</option>`).join('');
+  const meu = T.find(t => t.id == perfil.timeId);
+  return `<div class="bloco"><h2>Olá, ${esc(perfil.nome || usuario.displayName || 'cartoleiro')}</h2>
+    ${meu ? `<p>${esc(meu.n)} está em <b>${posGeral.get(meu.id)}º lugar</b> com ${fmt(soma(meu, 1, ULT))} pontos. <a href="#classificacao">Ver na classificação</a></p>` : ''}
+    <p class="nota">${pre ? `Pré-inscrição de 2027 registrada em ${dataBR(pre.quando)} · ${pre.times} time${pre.times > 1 ? 's' : ''} · pagamento ${perfil.pago2027 ? 'confirmado' : 'a confirmar quando as inscrições abrirem'}.` : 'Você ainda não fez a pré-inscrição de 2027.'}</p></div>
+  <div class="grade">
+    <form class="cartao" id="fPerfil" novalidate><h3>Meus dados</h3>
+      <label>Nome<input id="pNome" value="${esc(perfil.nome || usuario.displayName || '')}" autocomplete="name" required></label>
+      <label>WhatsApp com DDD<input id="pZap" value="${esc(perfil.whatsapp || '')}" inputmode="tel" autocomplete="tel"></label>
+      <label>Meu time na liga<select id="pTime"><option value="">Ainda não tenho time na Osbartira</option>${ops}</select></label>
+      <button class="acao" type="submit">Salvar</button></form>
+    <form class="cartao" id="fPre" novalidate><h3>Pré-inscrição 2027</h3>
+      <label>Quantos times<select id="iTimes"><option value="1" ${pre && pre.times == 2 ? '' : 'selected'}>1 time</option><option value="2" ${pre && pre.times == 2 ? 'selected' : ''}>2 times</option></select></label>
+      <label>Quem te indicou (opcional)<input id="iInd" value="${esc(pre && pre.indicadoPor || '')}"></label>
+      <button class="acao" type="submit">${pre ? 'Atualizar pré-inscrição' : 'Quero jogar em 2027'}</button>
+      <p class="nota">A pré-inscrição não gera cobrança. Valores e prazo de pagamento serão avisados pela diretoria.</p></form>
+  </div>
+  ${msgHtml()}
+  ${souAdmin ? '<div class="bloco" id="painel"><h2>Painel da diretoria</h2><button class="acao" type="button" id="carregaPainel" style="align-self:flex-start">Carregar membros</button></div>' : ''}
+  <p><button class="liso" type="button" id="sair">Sair da conta</button></p>`;
+}
+async function painelAdmin(){
+  const box = document.getElementById('painel'); if (!box) return;
+  try {
+    const docs = (await db.collection('cartola_membros').get()).docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+    const pres = docs.filter(m => m.pre2027), nt = pres.reduce((s, m) => s + (m.pre2027.times || 1), 0);
+    box.innerHTML = `<h2>Painel da diretoria</h2><p class="nota">${docs.length} contas · ${pres.length} pré-inscrições · ${nt} times para 2027 · ${pres.filter(m => m.pago2027).length} pagas</p>
+      <div class="rolagem"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Time atual</th><th class="n">Times 2027</th><th>Indicado por</th><th>Pago</th></tr></thead><tbody>${docs.map(m => {
+        const t = T.find(x => x.id == m.timeId);
+        return `<tr><td>${esc(m.nome || '')}<span class="nota" style="display:block">${esc(m.email || '')}</span></td><td>${esc(m.whatsapp || '')}</td><td>${t ? esc(t.n) : '<span class="nota">novato</span>'}</td><td class="n">${m.pre2027 ? m.pre2027.times : '–'}</td><td>${esc(m.pre2027 && m.pre2027.indicadoPor || '')}</td><td><input type="checkbox" data-pago="${esc(m.id)}" aria-label="Pago" ${m.pago2027 ? 'checked' : ''}></td></tr>`;
+      }).join('')}</tbody></table></div>`;
+  } catch (e) { box.innerHTML = `<h2>Painel da diretoria</h2><p class="msg erro">${esc(traduz(e))}</p>`; }
+}
+alvo.addEventListener('submit', async e => {
+  e.preventDefault(); if (!auth) return;
+  const v = id => (document.getElementById(id)?.value || '').trim(), f = e.target.id;
+  aviso = null;
+  try {
+    if (f === 'fAuth') {
+      if (modoAuth === 'senha') { await auth.sendPasswordResetEmail(v('aEmail')); aviso = {t: 'ok', m: 'Se houver conta com este e-mail, o link de recuperação foi enviado.'}; }
+      else if (modoAuth === 'criar') {
+        if (!v('aNome')) throw {code: 'x', message: ''};
+        const c = await auth.createUserWithEmailAndPassword(v('aEmail'), v('aSenha')); await c.user.updateProfile({displayName: v('aNome')});
+        await db.collection('cartola_membros').doc(c.user.uid).set({nome: v('aNome'), email: v('aEmail'), criadoEm: Date.now()}, {merge: true});
+        await carregaPerfil();
+      } else await auth.signInWithEmailAndPassword(v('aEmail'), v('aSenha'));
+    } else if (f === 'fPerfil') {
+      if (!v('pNome')) { aviso = {t: 'erro', m: 'Informe seu nome.'}; return redesenhaArea(); }
+      const novo = {nome: v('pNome'), whatsapp: v('pZap'), timeId: v('pTime') ? +v('pTime') : null, email: usuario.email};
+      await db.collection('cartola_membros').doc(usuario.uid).set(novo, {merge: true});
+      Object.assign(perfil, novo); meuTime = novo.timeId; guardar('osb-meu-time', meuTime); aviso = {t: 'ok', m: 'Dados salvos.'};
+    } else if (f === 'fPre') {
+      const pre = {quando: (perfil.pre2027 && perfil.pre2027.quando) || Date.now(), times: +v('iTimes'), indicadoPor: v('iInd')};
+      await db.collection('cartola_membros').doc(usuario.uid).set({pre2027: pre, email: usuario.email, nome: perfil.nome || usuario.displayName || ''}, {merge: true});
+      perfil.pre2027 = pre; aviso = {t: 'ok', m: 'Pré-inscrição registrada. Você está na lista de 2027.'};
+    }
+  } catch (err) { aviso = {t: 'erro', m: err.code === 'x' ? 'Informe seu nome.' : traduz(err)}; }
+  redesenhaArea();
+});
+alvo.addEventListener('click', async e => {
+  const b = e.target;
+  if (b.dataset.modo) { modoAuth = b.dataset.modo; aviso = null; redesenhaArea(); }
+  else if (b.id === 'entrarGoogle') { aviso = null; try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (err) { const c = err && err.code; aviso = {t: 'erro', m: c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? 'Login com Google cancelado.' : c === 'auth/popup-blocked' ? 'O navegador bloqueou a janela do Google. Libere pop-ups ou use e-mail e senha.' : c === 'auth/unauthorized-domain' ? 'Este endereço ainda não foi autorizado no Firebase. Avise a diretoria.' : traduz(err)}; redesenhaArea(); } } else if (b.id === 'sair') { aviso = null; await auth.signOut(); }
+  else if (b.id === 'carregaPainel') painelAdmin();
+  else if (b.dataset.pago) { try { await db.collection('cartola_membros').doc(b.dataset.pago).set({pago2027: b.checked}, {merge: true}); } catch (err) { b.checked = !b.checked; } }
+});
+
+const TELAS = {inicio: telaInicio, classificacao: telaClassificacao, rodadas: telaRodadas, competicoes: telaCompeticoes, 'novidades-2027': telaNovidades, historia: telaHistoria, 'minha-area': telaMinhaArea, 'ao-vivo': telaVivo, premios: telaPremios};
+const OSB = {D, T, ULT, MESES, esc, fmt, brl, soma, ordenar, geral, posGeral, mediaRodada, mitada, ABAS, TELAS, alvo, get meuTime(){ return meuTime; }}; (window.OSB_EXTRAS || []).forEach(f => { try { f(OSB); } catch (e) { console.error(e); } }); document.getElementById('abas').innerHTML = ABAS.map(([h, n]) => `<a href="#${h}" data-aba="${h}">${n}</a>`).join(''); function mostrar(){
+  const aba = TELAS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio';
+  clearTimeout(vivo.relogio);
+  alvo.innerHTML = TELAS[aba]();
+  document.querySelectorAll('#abas a').forEach(a => a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+function abrirFicha(id){
+  if (!document.getElementById('ficha')) { location.hash = 'classificacao'; mostrar(); }
+  const f = document.getElementById('ficha'); f.innerHTML = fichaTime(id); f.scrollIntoView({block: 'center', behavior: 'smooth'});
+}
+alvo.addEventListener('click', e => {
+  if (e.target.id === 'fecharFicha') { document.getElementById('ficha').innerHTML = ''; return; }
+  if (e.target.id === 'fecharEsc') { document.getElementById('escTime').innerHTML = ''; return; }
+  const te = e.target.closest('tr[data-esc]'); if (te) { const c = document.getElementById('escTime'); c.innerHTML = escalacaoHtml(te.dataset.esc); c.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  const tr = e.target.closest('tr[data-id]'); if (tr) abrirFicha(tr.dataset.id);
+});
+alvo.addEventListener('input', e => {
+  if (e.target.id !== 'busca') return;
+  const q = e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  document.querySelectorAll('#tabGeral tbody tr').forEach(tr => { tr.hidden = !tr.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q); });
+});
+alvo.addEventListener('change', e => { if (e.target.id === 'selRodada') alvo.innerHTML = telaRodadas(+e.target.value); if (e.target.id === 'cmpSel') document.getElementById('cmp').innerHTML = e.target.value ? comparar(e.target.dataset.base, e.target.value) : ''; });
+window.addEventListener('hashchange', mostrar);
+mostrar();
+})();
+</script>
+
+</body>
+</html>
